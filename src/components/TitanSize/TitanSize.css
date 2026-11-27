@@ -1,0 +1,1015 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@400;600;700&family=IM+Fell+English:ital@0;1&display=swap');
+
+
+/* =========================================
+   VARIABLES
+========================================= */
+
+:root {
+  --void: #06060a;
+  --ash: #0e0e13;
+
+  --bone: #d4cfc4;
+  --dust: #7a7570;
+
+  --red: #9b1a1a;
+  --gold: #c4a450;
+  --white: #f0ece4;
+
+  --f-display: 'Cinzel Decorative', serif;
+  --f-cinzel: 'Cinzel', serif;
+  --f-body: 'IM Fell English', serif;
+}
+
+
+/* =========================================
+   SECTION
+========================================= */
+
+.ts-section {
+  position: relative;
+  background: var(--ash);
+}
+
+
+/* =========================================
+   STICKY STAGE
+========================================= */
+
+.ts-sticky {
+  position: sticky;
+
+  top: 0;
+
+  width: 100vw;
+  height: 100vh;
+
+  overflow: hidden;
+
+  background: var(--ash);
+
+  isolation: isolate;
+}
+
+
+/* =========================================
+   SKY
+========================================= */
+
+.ts-sky {
+  position: absolute;
+
+  inset: 0;
+
+  background:
+    radial-gradient(
+      ellipse at 50% 30%,
+      rgba(110, 90, 60, 0.08),
+      transparent 55%
+    ),
+    linear-gradient(
+      to bottom,
+      #080c14 0%,
+      #0f1520 30%,
+      #1a1a10 65%,
+      #2a1a08 85%,
+      #160a04 100%
+    );
+
+  z-index: 0;
+}
+
+
+/* =========================================
+   GROUND
+========================================= */
+
+.ts-ground {
+  position: absolute;
+
+  left: 0;
+  right: 0;
+  bottom: 0;
+
+  height: 12vh;
+
+  background:
+    linear-gradient(
+      to top,
+      #080604,
+      #12100a,
+      transparent
+    );
+
+  z-index: 4;
+}
+
+
+/* =========================================
+   FOG
+========================================= */
+
+.ts-fog {
+  position: absolute;
+
+  inset: 0;
+
+  background:
+    radial-gradient(
+      ellipse 120% 60% at 50% 100%,
+      rgba(200, 180, 140, 0.18) 0%,
+      rgba(40, 30, 20, 0.5) 50%,
+      transparent 100%
+    );
+
+  pointer-events: none;
+
+  z-index: 3;
+}
+
+
+/* =========================================
+   GRAIN
+========================================= */
+
+.ts-grain {
+  position: absolute;
+
+  inset: -20%;
+
+  width: 140%;
+  height: 140%;
+
+  background-image:
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+
+  opacity: 0.04;
+
+  z-index: 30;
+
+  pointer-events: none;
+
+  animation:
+    grain-ts 0.1s steps(1) infinite;
+}
+
+
+@keyframes grain-ts {
+
+  0% {
+    transform: translate(0, 0);
+  }
+
+  25% {
+    transform: translate(-2%, 3%);
+  }
+
+  50% {
+    transform: translate(3%, -2%);
+  }
+
+  75% {
+    transform: translate(2%, -2%);
+  }
+
+  100% {
+    transform: translate(-1%, 1%);
+  }
+
+}
+
+
+/* =========================================
+   HEADER
+========================================= */
+
+.ts-header {
+
+  position: absolute;
+
+  top: 5vh;
+
+  left: 0;
+  right: 0;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 2rem;
+
+  z-index: 12;
+
+  opacity: 0;
+
+  text-align: center;
+}
+
+
+.ts-header-rule {
+
+  flex: 0 0 80px;
+
+  height: 1px;
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      var(--gold),
+      transparent
+    );
+
+  opacity: 0.5;
+}
+
+
+.ts-header-eyebrow {
+
+  font-family: var(--f-cinzel);
+
+  font-size:
+    clamp(
+      0.5rem,
+      0.9vw,
+      0.72rem
+    );
+
+  letter-spacing: 0.4em;
+
+  text-transform: uppercase;
+
+  color: var(--gold);
+
+  opacity: 0.8;
+
+  margin-bottom: 0.35rem;
+}
+
+
+.ts-header-title {
+
+  font-family: var(--f-display);
+
+  font-weight: 900;
+
+  font-size:
+    clamp(
+      1.1rem,
+      3vw,
+      2.6rem
+    );
+
+  color: var(--white);
+
+  letter-spacing: 0.04em;
+
+  text-shadow:
+    0 0 60px rgba(155, 26, 26, 0.4);
+}
+
+
+/* =========================================
+   TITAN STAGE
+========================================= */
+
+.ts-stage {
+
+  position: absolute;
+
+  bottom: 12vh;
+
+  left: 0;
+  right: 0;
+
+  display: flex;
+
+  align-items: flex-end;
+
+  justify-content: center;
+
+  gap:
+    clamp(
+      0.8rem,
+      3vw,
+      4rem
+    );
+
+  padding: 0 3vw;
+
+  z-index: 5;
+}
+
+
+/* =========================================
+   TITAN SLOT
+========================================= */
+
+.ts-titan-slot {
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  position: relative;
+
+  flex-shrink: 0;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.45s ease;
+}
+
+
+.ts-titan-slot:hover {
+
+  transform:
+    translateY(-8px);
+}
+
+
+/* =========================================
+   TITAN FIGURE
+========================================= */
+
+.ts-figure {
+
+  display: flex;
+
+  align-items: flex-end;
+
+  justify-content: center;
+
+  overflow: visible;
+
+  filter:
+    drop-shadow(
+      0 0 18px
+      color-mix(
+        in srgb,
+        var(--color) 35%,
+        transparent
+      )
+    )
+    drop-shadow(
+      0 0 60px
+      color-mix(
+        in srgb,
+        var(--color) 15%,
+        transparent
+      )
+    );
+
+  transition:
+    filter 0.45s ease,
+    transform 0.45s ease;
+}
+
+
+.ts-titan-slot:hover .ts-figure {
+
+  filter:
+    drop-shadow(
+      0 0 30px
+      color-mix(
+        in srgb,
+        var(--color) 65%,
+        transparent
+      )
+    )
+    drop-shadow(
+      0 0 90px
+      color-mix(
+        in srgb,
+        var(--color) 30%,
+        transparent
+      )
+    );
+
+  transform:
+    scale(1.025);
+}
+
+
+/* =========================================
+   ACTIVE TITAN
+========================================= */
+
+.ts-titan-slot--active .ts-figure {
+
+  filter:
+    drop-shadow(
+      0 0 35px
+      color-mix(
+        in srgb,
+        var(--color) 80%,
+        transparent
+      )
+    )
+    drop-shadow(
+      0 0 100px
+      color-mix(
+        in srgb,
+        var(--color) 35%,
+        transparent
+      )
+    );
+
+  transform:
+    scale(1.045);
+}
+
+
+.ts-titan-slot--active {
+
+  z-index: 10;
+}
+
+
+/* =========================================
+   TITAN IMAGE
+========================================= */
+
+.ts-figure-img {
+
+  object-fit: contain;
+
+  object-position: bottom center;
+
+  display: block;
+
+  user-select: none;
+
+  -webkit-user-drag: none;
+
+  pointer-events: none;
+}
+
+
+/* =========================================
+   MEASUREMENT LINE
+========================================= */
+
+.ts-measure-line {
+
+  position: absolute;
+
+  right: -6px;
+
+  bottom: 70px;
+
+  width: 1px;
+
+  background:
+    linear-gradient(
+      to top,
+      var(--color),
+      transparent
+    );
+
+  opacity: 0.35;
+
+  transition:
+    opacity 0.35s ease;
+}
+
+
+.ts-titan-slot:hover .ts-measure-line,
+.ts-titan-slot--active .ts-measure-line {
+
+  opacity: 0.9;
+}
+
+
+.ts-measure-line::before {
+
+  content: '';
+
+  position: absolute;
+
+  top: 0;
+
+  left: -3px;
+
+  width: 7px;
+
+  height: 1px;
+
+  background: var(--color);
+}
+
+
+.ts-measure-line::after {
+
+  content: '';
+
+  position: absolute;
+
+  bottom: 0;
+
+  left: -3px;
+
+  width: 7px;
+
+  height: 1px;
+
+  background: var(--color);
+}
+
+
+/* =========================================
+   TITAN LABEL
+========================================= */
+
+.ts-label {
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  text-align: center;
+
+  gap: 2px;
+
+  margin-top: 10px;
+
+  opacity: 0;
+
+  max-width:
+    clamp(
+      60px,
+      10vw,
+      130px
+    );
+
+  transition:
+    opacity 0.35s ease;
+}
+
+
+.ts-titan-slot:hover .ts-label {
+
+  opacity: 1;
+}
+
+
+/* =========================================
+   LABEL HEIGHT
+========================================= */
+
+.ts-label-height {
+
+  font-family: var(--f-body);
+
+  font-style: italic;
+
+  font-size:
+    clamp(
+      0.5rem,
+      0.9vw,
+      0.78rem
+    );
+
+  color: var(--color);
+
+  letter-spacing: 0.05em;
+}
+
+
+/* =========================================
+   LABEL NAME
+========================================= */
+
+.ts-label-name {
+
+  font-family: var(--f-cinzel);
+
+  font-weight: 700;
+
+  font-size:
+    clamp(
+      0.5rem,
+      0.85vw,
+      0.72rem
+    );
+
+  letter-spacing: 0.18em;
+
+  text-transform: uppercase;
+
+  color: var(--bone);
+}
+
+
+/* =========================================
+   LABEL DESCRIPTION
+========================================= */
+
+.ts-label-desc {
+
+  font-family: var(--f-body);
+
+  font-style: italic;
+
+  font-size:
+    clamp(
+      0.38rem,
+      0.65vw,
+      0.6rem
+    );
+
+  color: var(--dust);
+
+  line-height: 1.4;
+
+  margin-top: 3px;
+}
+
+
+/* =========================================
+   ACTIVE INDICATOR
+========================================= */
+
+.ts-active-indicator {
+
+  position: absolute;
+
+  bottom: -15px;
+
+  width: 5px;
+
+  height: 5px;
+
+  border-radius: 50%;
+
+  background: var(--color);
+
+  box-shadow:
+    0 0 12px var(--color);
+
+  opacity: 0;
+
+  transform: scale(0);
+
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease;
+}
+
+
+.ts-titan-slot--active
+.ts-active-indicator {
+
+  opacity: 1;
+
+  transform: scale(1);
+}
+
+
+/* =========================================
+   FOCUS PANEL
+========================================= */
+
+.ts-focus-panel {
+
+  position: absolute;
+
+  left: 50%;
+
+  bottom: 4vh;
+
+  transform:
+    translateX(-50%)
+    translateY(25px);
+
+  min-width: min(420px, 80vw);
+
+  padding: 1rem 1.5rem;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 1rem;
+
+  background:
+    rgba(6, 6, 10, 0.78);
+
+  border:
+    1px solid
+    rgba(196, 164, 80, 0.18);
+
+  backdrop-filter:
+    blur(14px);
+
+  opacity: 0;
+
+  pointer-events: none;
+
+  z-index: 20;
+
+  transition:
+    opacity 0.4s ease,
+    transform 0.4s ease;
+}
+
+
+.ts-focus-panel--visible {
+
+  opacity: 1;
+
+  transform:
+    translateX(-50%)
+    translateY(0);
+
+  pointer-events: auto;
+}
+
+
+.ts-focus-line {
+
+  width: 2px;
+
+  align-self: stretch;
+
+  min-height: 45px;
+}
+
+
+.ts-focus-content {
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 2px;
+}
+
+
+.ts-focus-height {
+
+  font-family: var(--f-body);
+
+  font-style: italic;
+
+  font-size: 0.75rem;
+
+  letter-spacing: 0.1em;
+}
+
+
+.ts-focus-name {
+
+  font-family: var(--f-cinzel);
+
+  font-size: 0.85rem;
+
+  letter-spacing: 0.15em;
+
+  text-transform: uppercase;
+
+  color: var(--white);
+}
+
+
+.ts-focus-desc {
+
+  font-family: var(--f-body);
+
+  font-style: italic;
+
+  font-size: 0.7rem;
+
+  color: var(--dust);
+
+  max-width: 45ch;
+
+  line-height: 1.4;
+}
+
+
+.ts-focus-close {
+
+  margin-left: auto;
+
+  font-family: var(--f-cinzel);
+
+  font-size: 0.42rem;
+
+  letter-spacing: 0.2em;
+
+  color: var(--dust);
+
+  white-space: nowrap;
+}
+
+
+/* =========================================
+   WALL MARIA
+========================================= */
+
+.ts-wall-line {
+
+  position: absolute;
+
+  left: 0;
+  right: 0;
+
+  bottom:
+    calc(
+      12vh + 45vh
+    );
+
+  height: 1px;
+
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(196, 164, 80, 0.25) 0px,
+      rgba(196, 164, 80, 0.25) 8px,
+      transparent 8px,
+      transparent 16px
+    );
+
+  z-index: 6;
+}
+
+
+.ts-wall-label {
+
+  position: absolute;
+
+  right: 4vw;
+
+  top: -18px;
+
+  font-family: var(--f-cinzel);
+
+  font-size:
+    clamp(
+      0.45rem,
+      0.75vw,
+      0.62rem
+    );
+
+  letter-spacing: 0.2em;
+
+  color:
+    rgba(
+      196,
+      164,
+      80,
+      0.55
+    );
+
+  text-transform: uppercase;
+}
+
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 900px) {
+
+  .ts-stage {
+
+    gap: 1rem;
+
+    padding-inline: 2vw;
+  }
+
+  .ts-header-rule {
+
+    flex-basis: 50px;
+  }
+
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 700px) {
+
+  .ts-stage {
+
+    overflow-x: auto;
+
+    justify-content: flex-start;
+
+    gap: 1.4rem;
+
+    padding:
+      0 8vw 10px;
+
+    scrollbar-width: none;
+  }
+
+
+  .ts-stage::-webkit-scrollbar {
+
+    display: none;
+  }
+
+
+  .ts-titan-slot {
+
+    flex-shrink: 0;
+  }
+
+
+  .ts-label-desc {
+
+    display: none;
+  }
+
+
+  .ts-header {
+
+    gap: 0.8rem;
+
+    top: 4vh;
+  }
+
+
+  .ts-header-rule {
+
+    flex-basis: 25px;
+  }
+
+
+  .ts-header-title {
+
+    font-size: 1rem;
+  }
+
+
+  .ts-header-eyebrow {
+
+    font-size: 0.45rem;
+
+    letter-spacing: 0.25em;
+  }
+
+
+  .ts-focus-panel {
+
+    min-width: 88vw;
+
+    bottom: 3vh;
+
+    padding: 0.8rem 1rem;
+  }
+
+
+  .ts-focus-desc {
+
+    font-size: 0.65rem;
+  }
+
+
+  .ts-focus-close {
+
+    display: none;
+  }
+
+
+  .ts-wall-label {
+
+    right: 5vw;
+
+    font-size: 0.42rem;
+  }
+
+}
+
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 480px) {
+
+  .ts-stage {
+
+    gap: 0.8rem;
+
+    padding-inline: 5vw;
+  }
+
+
+  .ts-focus-panel {
+
+    min-width: 90vw;
+  }
+
+}

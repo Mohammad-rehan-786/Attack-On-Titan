@@ -1,0 +1,992 @@
+/* =========================================================
+   ATTACK ON TITAN — THE WALLS
+   ========================================================= */
+
+.walls-section {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      circle at 50% 35%,
+      rgba(80, 70, 55, 0.18),
+      transparent 45%
+    ),
+    #070707;
+  color: #e8e1d4;
+}
+
+/* =========================================================
+   BACKGROUND
+   ========================================================= */
+
+.walls-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+
+  background:
+    linear-gradient(
+      180deg,
+      #050505 0%,
+      #0b0b0b 45%,
+      #11100e 75%,
+      #050505 100%
+    );
+}
+
+.walls-grid {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+
+  opacity: 0.16;
+
+  background-image:
+    linear-gradient(
+      rgba(196, 164, 80, 0.08) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(196, 164, 80, 0.08) 1px,
+      transparent 1px
+    );
+
+  background-size: 70px 70px;
+
+  mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    black 20%,
+    black 75%,
+    transparent
+  );
+}
+
+.walls-grain {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+
+  opacity: 0.08;
+
+  background-image:
+    repeating-radial-gradient(
+      circle at 0 0,
+      rgba(255, 255, 255, 0.25) 0,
+      rgba(255, 255, 255, 0.25) 1px,
+      transparent 1px,
+      transparent 4px
+    );
+
+  mix-blend-mode: overlay;
+}
+
+/* =========================================================
+   CONTAINER
+   ========================================================= */
+
+.walls-container {
+  position: relative;
+  z-index: 5;
+
+  width: min(1400px, 92%);
+  margin: 0 auto;
+
+  padding: 150px 0 100px;
+}
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+
+.walls-header {
+  position: relative;
+  z-index: 10;
+
+  text-align: center;
+  margin-bottom: 55px;
+}
+
+.walls-eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+
+  margin-bottom: 18px;
+
+  color: #b9a779;
+
+  font-family: var(--font-heading);
+  font-size: 11px;
+  font-weight: 600;
+
+  letter-spacing: 0.45em;
+  text-transform: uppercase;
+}
+
+.walls-eyebrow span {
+  width: 55px;
+  height: 1px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #9b1a1a
+  );
+}
+
+.walls-eyebrow span:last-child {
+  background: linear-gradient(
+    90deg,
+    #9b1a1a,
+    transparent
+  );
+}
+
+.walls-title {
+  margin: 0;
+
+  font-family: var(--font-display);
+  font-size: clamp(52px, 8vw, 115px);
+  line-height: 0.9;
+
+  letter-spacing: 0.04em;
+
+  color: #e9e1d3;
+
+  text-shadow:
+    0 3px 0 #181512,
+    0 10px 35px rgba(0, 0, 0, 0.9);
+}
+
+.walls-title span {
+  display: block;
+
+  font-family: var(--font-heading);
+  font-size: 0.27em;
+
+  letter-spacing: 0.55em;
+
+  color: #9b1a1a;
+
+  margin-bottom: 18px;
+}
+
+.walls-subtitle {
+  margin-top: 25px;
+
+  color: #888176;
+
+  font-family: var(--font-body);
+
+  font-size: 18px;
+  line-height: 1.7;
+
+  letter-spacing: 0.04em;
+}
+
+/* =========================================================
+   WALL VISUAL
+   ========================================================= */
+
+.walls-visual {
+  position: relative;
+
+  width: 100%;
+  height: 410px;
+
+  margin: 0 auto 65px;
+
+  overflow: hidden;
+
+  border-top: 1px solid rgba(196, 164, 80, 0.25);
+  border-bottom: 1px solid rgba(196, 164, 80, 0.18);
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(20, 25, 29, 0.8),
+      rgba(7, 7, 7, 0.98)
+    );
+
+  box-shadow:
+    inset 0 30px 80px rgba(0, 0, 0, 0.8),
+    inset 0 -80px 100px rgba(0, 0, 0, 0.9);
+}
+
+/* sky glow */
+
+.walls-visual::before {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  background:
+    radial-gradient(
+      ellipse at 50% 35%,
+      rgba(116, 105, 86, 0.22),
+      transparent 48%
+    );
+
+  pointer-events: none;
+}
+
+/* =========================================================
+   HORIZON
+   ========================================================= */
+
+.walls-horizon {
+  position: absolute;
+
+  left: 0;
+  right: 0;
+  bottom: 78px;
+
+  height: 1px;
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      rgba(196, 164, 80, 0.45),
+      transparent
+    );
+}
+
+/* =========================================================
+   CITY
+   ========================================================= */
+
+.wall-city {
+  position: absolute;
+
+  left: 0;
+  right: 0;
+  bottom: 80px;
+
+  height: 90px;
+
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+
+  gap: 12px;
+
+  opacity: 0.5;
+}
+
+.wall-city span {
+  display: block;
+
+  width: 32px;
+
+  background:
+    linear-gradient(
+      90deg,
+      #111,
+      #25231f,
+      #0b0b0b
+    );
+
+  border-top: 1px solid rgba(196, 164, 80, 0.15);
+
+  box-shadow:
+    8px 0 0 rgba(0, 0, 0, 0.3);
+}
+
+.wall-city span:nth-child(1) {
+  height: 35px;
+}
+
+.wall-city span:nth-child(2) {
+  height: 65px;
+}
+
+.wall-city span:nth-child(3) {
+  height: 45px;
+}
+
+.wall-city span:nth-child(4) {
+  width: 55px;
+  height: 80px;
+}
+
+.wall-city span:nth-child(5) {
+  height: 52px;
+}
+
+.wall-city span:nth-child(6) {
+  height: 72px;
+}
+
+.wall-city span:nth-child(7) {
+  height: 42px;
+}
+
+/* =========================================================
+   WALL STRUCTURE
+   ========================================================= */
+
+.wall-structure {
+  position: absolute;
+
+  left: 7%;
+  right: 7%;
+  bottom: 0;
+
+  height: 175px;
+
+  z-index: 5;
+}
+
+.wall-top {
+  position: absolute;
+
+  left: -12px;
+  right: -12px;
+  top: 0;
+
+  height: 18px;
+
+  background:
+    linear-gradient(
+      180deg,
+      #777064 0%,
+      #4c4943 45%,
+      #282725 100%
+    );
+
+  border-top: 2px solid #aaa08c;
+  border-bottom: 2px solid #181716;
+
+  box-shadow:
+    0 -5px 20px rgba(196, 164, 80, 0.12),
+    0 5px 20px rgba(0, 0, 0, 0.8);
+}
+
+.wall-body {
+  position: absolute;
+
+  left: 0;
+  right: 0;
+  top: 18px;
+  bottom: 0;
+
+  overflow: hidden;
+
+  background:
+    linear-gradient(
+      90deg,
+      #37342f,
+      #5c574e 22%,
+      #777065 48%,
+      #504c44 73%,
+      #2e2c29
+    );
+
+  box-shadow:
+    inset 0 0 80px rgba(0, 0, 0, 0.7),
+    0 -10px 40px rgba(0, 0, 0, 0.8);
+}
+
+/* stone texture */
+
+.wall-body::before {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  opacity: 0.6;
+
+  background-image:
+    linear-gradient(
+      90deg,
+      transparent 96%,
+      rgba(20, 18, 16, 0.6) 96%
+    ),
+    linear-gradient(
+      0deg,
+      transparent 94%,
+      rgba(20, 18, 16, 0.5) 94%
+    );
+
+  background-size:
+    90px 100%,
+    100% 48px;
+}
+
+.wall-body::after {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(255,255,255,0.04),
+      transparent 20%,
+      transparent 75%,
+      rgba(0,0,0,0.25)
+    );
+}
+
+.wall-brick {
+  position: absolute;
+
+  height: 1px;
+
+  background: rgba(18, 17, 15, 0.55);
+
+  left: 0;
+  right: 0;
+}
+
+.wall-brick-1 {
+  top: 38%;
+}
+
+.wall-brick-2 {
+  top: 65%;
+}
+
+.wall-brick-3 {
+  top: 82%;
+}
+
+.wall-glow {
+  position: absolute;
+
+  left: 10%;
+  right: 10%;
+  top: 0;
+
+  height: 2px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(196, 164, 80, 0.7),
+    transparent
+  );
+
+  box-shadow:
+    0 0 18px rgba(196, 164, 80, 0.35);
+}
+
+/* =========================================================
+   TITAN SILHOUETTE
+   ========================================================= */
+
+.wall-titan-silhouette {
+  position: absolute;
+
+  z-index: 3;
+
+  left: 50%;
+  bottom: 95px;
+
+  width: 110px;
+  height: 250px;
+
+  transform: translateX(-50%);
+
+  opacity: 0.18;
+
+  filter: blur(1px);
+}
+
+.titan-head {
+  position: absolute;
+
+  width: 55px;
+  height: 60px;
+
+  left: 50%;
+  top: 0;
+
+  transform: translateX(-50%);
+
+  border-radius: 50% 50% 42% 42%;
+
+  background: #0a0a09;
+
+  box-shadow:
+    0 0 35px rgba(0, 0, 0, 0.9);
+}
+
+.titan-body {
+  position: absolute;
+
+  width: 75px;
+  height: 165px;
+
+  left: 50%;
+  top: 48px;
+
+  transform: translateX(-50%);
+
+  border-radius: 45% 45% 15% 15%;
+
+  background: #090909;
+}
+
+.titan-arm {
+  position: absolute;
+
+  width: 28px;
+  height: 145px;
+
+  top: 62px;
+
+  background: #090909;
+
+  border-radius: 30px;
+}
+
+.titan-arm-left {
+  left: 4px;
+
+  transform: rotate(12deg);
+}
+
+.titan-arm-right {
+  right: 4px;
+
+  transform: rotate(-12deg);
+}
+
+/* =========================================================
+   DIVIDER
+   ========================================================= */
+
+.walls-divider {
+  width: 100%;
+  height: 1px;
+
+  transform-origin: center;
+
+  margin-bottom: 35px;
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      rgba(196, 164, 80, 0.5),
+      transparent
+    );
+}
+
+/* =========================================================
+   CARDS
+   ========================================================= */
+
+.walls-cards {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap: 20px;
+}
+
+.wall-card {
+  position: relative;
+
+  min-height: 270px;
+
+  padding: 30px;
+
+  cursor: pointer;
+
+  overflow: hidden;
+
+  border: 1px solid rgba(196, 164, 80, 0.16);
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(30, 29, 27, 0.92),
+      rgba(11, 11, 10, 0.95)
+    );
+
+  transition:
+    transform 0.45s ease,
+    border-color 0.45s ease,
+    background 0.45s ease,
+    box-shadow 0.45s ease;
+}
+
+.wall-card::before {
+  content: "";
+
+  position: absolute;
+
+  inset: 0;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(155, 26, 26, 0.12),
+      transparent 45%
+    );
+
+  opacity: 0;
+
+  transition: opacity 0.4s ease;
+}
+
+.wall-card:hover,
+.wall-card--active {
+  transform: translateY(-8px);
+
+  border-color: rgba(155, 26, 26, 0.7);
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(40, 29, 27, 0.96),
+      rgba(13, 11, 10, 0.98)
+    );
+
+  box-shadow:
+    0 25px 60px rgba(0, 0, 0, 0.55),
+    inset 0 0 30px rgba(155, 26, 26, 0.05);
+}
+
+.wall-card:hover::before,
+.wall-card--active::before {
+  opacity: 1;
+}
+
+.wall-card-number {
+  position: absolute;
+
+  top: 18px;
+  right: 22px;
+
+  color: rgba(196, 164, 80, 0.45);
+
+  font-family: var(--font-heading);
+
+  font-size: 12px;
+  letter-spacing: 0.25em;
+}
+
+.wall-card-symbol {
+  position: absolute;
+
+  right: 25px;
+  bottom: 8px;
+
+  font-family: var(--font-display);
+
+  font-size: 100px;
+
+  color: rgba(255, 255, 255, 0.025);
+
+  pointer-events: none;
+}
+
+.wall-card-content {
+  position: relative;
+  z-index: 2;
+}
+
+.wall-card-location {
+  display: block;
+
+  margin-bottom: 12px;
+
+  color: #9b1a1a;
+
+  font-family: var(--font-heading);
+
+  font-size: 10px;
+  font-weight: 700;
+
+  letter-spacing: 0.28em;
+}
+
+.wall-card h3 {
+  margin: 0 0 18px;
+
+  color: #eee7da;
+
+  font-family: var(--font-heading);
+
+  font-size: clamp(23px, 2vw, 32px);
+
+  letter-spacing: 0.04em;
+}
+
+.wall-card-height {
+  display: flex;
+  align-items: baseline;
+
+  gap: 10px;
+
+  margin-bottom: 18px;
+}
+
+.wall-card-height strong {
+  color: #c4a450;
+
+  font-family: var(--font-heading);
+
+  font-size: 25px;
+}
+
+.wall-card-height span {
+  color: #69645c;
+
+  font-family: var(--font-heading);
+
+  font-size: 8px;
+
+  letter-spacing: 0.25em;
+}
+
+.wall-card p {
+  max-width: 330px;
+
+  color: #817b72;
+
+  font-family: var(--font-body);
+
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+.wall-card-line {
+  display: block;
+
+  width: 45px;
+  height: 1px;
+
+  margin-top: 24px;
+
+  background: #9b1a1a;
+
+  transition:
+    width 0.4s ease,
+    box-shadow 0.4s ease;
+}
+
+.wall-card:hover .wall-card-line,
+.wall-card--active .wall-card-line {
+  width: 100px;
+
+  box-shadow:
+    0 0 12px rgba(155, 26, 26, 0.5);
+}
+
+.wall-card-arrow {
+  position: absolute;
+
+  right: 25px;
+  bottom: 25px;
+
+  color: #8f877a;
+
+  font-size: 20px;
+
+  transition:
+    transform 0.4s ease,
+    color 0.4s ease;
+}
+
+.wall-card:hover .wall-card-arrow,
+.wall-card--active .wall-card-arrow {
+  color: #c4a450;
+
+  transform: translateX(5px);
+}
+
+/* =========================================================
+   ACTIVE INFORMATION
+   ========================================================= */
+
+.walls-info {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 25px;
+
+  margin-top: 45px;
+
+  padding: 18px 25px;
+
+  border-top: 1px solid rgba(196, 164, 80, 0.12);
+  border-bottom: 1px solid rgba(196, 164, 80, 0.12);
+}
+
+.walls-info-label {
+  color: #666158;
+
+  font-family: var(--font-heading);
+
+  font-size: 9px;
+
+  letter-spacing: 0.25em;
+}
+
+.walls-info-name {
+  color: #e5ddd0;
+
+  font-family: var(--font-heading);
+
+  font-size: 17px;
+
+  letter-spacing: 0.08em;
+}
+
+.walls-info-height {
+  color: #c4a450;
+
+  font-family: var(--font-heading);
+
+  font-size: 14px;
+
+  letter-spacing: 0.15em;
+}
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 900px) {
+
+  .walls-container {
+    padding-top: 120px;
+  }
+
+  .walls-visual {
+    height: 360px;
+  }
+
+  .walls-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .wall-card {
+    min-height: 230px;
+  }
+
+  .wall-card p {
+    max-width: 600px;
+  }
+}
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 600px) {
+
+  .walls-container {
+    width: 90%;
+    padding: 100px 0 70px;
+  }
+
+  .walls-header {
+    margin-bottom: 35px;
+  }
+
+  .walls-eyebrow {
+    gap: 10px;
+
+    font-size: 8px;
+    letter-spacing: 0.3em;
+  }
+
+  .walls-eyebrow span {
+    width: 28px;
+  }
+
+  .walls-title {
+    font-size: 54px;
+  }
+
+  .walls-subtitle {
+    font-size: 15px;
+  }
+
+  .walls-visual {
+    height: 290px;
+
+    margin-bottom: 45px;
+  }
+
+  .wall-structure {
+    left: 2%;
+    right: 2%;
+    height: 130px;
+  }
+
+  .wall-titan-silhouette {
+    transform:
+      translateX(-50%)
+      scale(0.75);
+
+    bottom: 65px;
+  }
+
+  .wall-city {
+    bottom: 62px;
+
+    gap: 6px;
+  }
+
+  .wall-city span {
+    width: 20px;
+  }
+
+  .walls-cards {
+    gap: 14px;
+  }
+
+  .wall-card {
+    min-height: 245px;
+
+    padding: 25px 22px;
+  }
+
+  .wall-card h3 {
+    font-size: 24px;
+  }
+
+  .wall-card p {
+    font-size: 14px;
+  }
+
+  .walls-info {
+    flex-direction: column;
+
+    gap: 8px;
+
+    text-align: center;
+  }
+
+}
+
+/* =========================================================
+   REDUCED MOTION
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .wall-card,
+  .wall-card-line,
+  .wall-card-arrow {
+    transition: none;
+  }
+}

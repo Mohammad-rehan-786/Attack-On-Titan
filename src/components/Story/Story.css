@@ -1,0 +1,759 @@
+/* =========================================
+   STORY VARIABLES
+========================================= */
+
+.story {
+  position: relative;
+
+  min-height: 100vh;
+
+  padding:
+    14vh
+    8vw
+    18vh;
+
+  overflow: hidden;
+
+  background: #08080c;
+
+  color: #f0ece4;
+}
+
+
+/* =========================================
+   BACKGROUND
+========================================= */
+
+.story__background {
+  position: absolute;
+
+  inset: 0;
+
+  background:
+    radial-gradient(
+      ellipse at 50% 20%,
+      rgba(155, 26, 26, 0.10),
+      transparent 45%
+    ),
+    linear-gradient(
+      180deg,
+      #08080c 0%,
+      #0d0d12 55%,
+      #09090d 100%
+    );
+
+  z-index: 0;
+}
+
+
+/* =========================================
+   GRID
+========================================= */
+
+.story__grid {
+  position: absolute;
+
+  inset: 0;
+
+  opacity: 0.12;
+
+  background-image:
+    linear-gradient(
+      rgba(196, 164, 80, 0.12) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(196, 164, 80, 0.12) 1px,
+      transparent 1px
+    );
+
+  background-size:
+    80px 80px;
+
+  mask-image:
+    linear-gradient(
+      to bottom,
+      transparent,
+      black 20%,
+      black 80%,
+      transparent
+    );
+
+  z-index: 1;
+
+  pointer-events: none;
+}
+
+
+/* =========================================
+   FOG
+========================================= */
+
+.story__fog {
+  position: absolute;
+
+  width: 70vw;
+  height: 40vw;
+
+  left: 50%;
+  top: 35%;
+
+  transform:
+    translate(-50%, -50%);
+
+  background:
+    radial-gradient(
+      ellipse,
+      rgba(180, 170, 150, 0.07),
+      transparent 70%
+    );
+
+  filter: blur(40px);
+
+  pointer-events: none;
+
+  z-index: 1;
+}
+
+
+/* =========================================
+   HEADER
+========================================= */
+
+.story__header {
+  position: relative;
+
+  z-index: 5;
+
+  max-width: 850px;
+
+  margin: 0 auto 10vh;
+
+  text-align: center;
+}
+
+
+/* =========================================
+   EYEBROW
+========================================= */
+
+.story__eyebrow {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 1rem;
+
+  margin-bottom: 1.5rem;
+
+  font-family: 'Cinzel', serif;
+
+  font-size: 0.65rem;
+
+  letter-spacing: 0.4em;
+
+  text-transform: uppercase;
+
+  color: #c4a450;
+
+  opacity: 0.8;
+}
+
+
+.story__line {
+  width: 55px;
+
+  height: 1px;
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      #c4a450
+    );
+}
+
+
+.story__line:last-child {
+  background:
+    linear-gradient(
+      90deg,
+      #c4a450,
+      transparent
+    );
+}
+
+
+/* =========================================
+   MAIN TITLE
+========================================= */
+
+.story__title {
+  margin: 0;
+
+  font-family:
+    'Cinzel Decorative',
+    serif;
+
+  font-size:
+    clamp(
+      3rem,
+      8vw,
+      8rem
+    );
+
+  line-height: 0.9;
+
+  font-weight: 900;
+
+  letter-spacing: 0.04em;
+
+  color: #f0ece4;
+
+  text-shadow:
+    0 0 70px
+    rgba(155, 26, 26, 0.28);
+}
+
+
+.story__title em {
+  font-style: normal;
+
+  color: transparent;
+
+  -webkit-text-stroke:
+    1px #c4a450;
+}
+
+
+/* =========================================
+   INTRO
+========================================= */
+
+.story__intro {
+  margin-top: 2rem;
+
+  font-family:
+    'IM Fell English',
+    serif;
+
+  font-style: italic;
+
+  font-size:
+    clamp(
+      1rem,
+      1.5vw,
+      1.35rem
+    );
+
+  line-height: 1.8;
+
+  color: #8a8278;
+}
+
+
+/* =========================================
+   TIMELINE
+========================================= */
+
+.story__timeline {
+  position: relative;
+
+  z-index: 5;
+
+  max-width: 1050px;
+
+  margin: 0 auto;
+}
+
+
+/* =========================================
+   TIMELINE CENTER LINE
+========================================= */
+
+.story__timeline-line {
+  position: absolute;
+
+  top: 0;
+  bottom: 0;
+
+  left: 50%;
+
+  width: 1px;
+
+  transform:
+    translateX(-50%);
+
+  background:
+    linear-gradient(
+      to bottom,
+      transparent,
+      rgba(196, 164, 80, 0.5) 8%,
+      rgba(196, 164, 80, 0.25) 92%,
+      transparent
+    );
+}
+
+
+/* =========================================
+   STORY ITEM
+========================================= */
+
+.story__item {
+  position: relative;
+
+  display: grid;
+
+  grid-template-columns:
+    1fr
+    80px
+    1fr;
+
+  min-height: 260px;
+
+  align-items: center;
+}
+
+
+/* =========================================
+   NUMBER
+========================================= */
+
+.story__number {
+  grid-column: 2;
+
+  grid-row: 1;
+
+  width: 58px;
+
+  height: 58px;
+
+  margin: auto;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  border:
+    1px solid
+    rgba(196, 164, 80, 0.45);
+
+  background:
+    rgba(8, 8, 12, 0.9);
+
+  transform:
+    rotate(45deg);
+
+  box-shadow:
+    0 0 30px
+    rgba(155, 26, 26, 0.08);
+}
+
+
+.story__number span {
+  transform:
+    rotate(-45deg);
+
+  font-family:
+    'Cinzel',
+    serif;
+
+  font-size: 0.65rem;
+
+  letter-spacing: 0.15em;
+
+  color: #c4a450;
+}
+
+
+/* =========================================
+   CONTENT
+========================================= */
+
+.story__content {
+  max-width: 390px;
+
+  padding: 2rem;
+}
+
+
+/* Odd items */
+
+.story__item:nth-child(odd)
+.story__content {
+  grid-column: 1;
+
+  grid-row: 1;
+
+  justify-self: end;
+
+  text-align: right;
+}
+
+
+/* Even items */
+
+.story__item:nth-child(even)
+.story__content {
+  grid-column: 3;
+
+  grid-row: 1;
+
+  justify-self: start;
+
+  text-align: left;
+}
+
+
+/* =========================================
+   YEAR
+========================================= */
+
+.story__year {
+  display: block;
+
+  margin-bottom: 0.6rem;
+
+  font-family:
+    'Cinzel',
+    serif;
+
+  font-size: 0.58rem;
+
+  letter-spacing: 0.3em;
+
+  color: #9b1a1a;
+}
+
+
+/* =========================================
+   TITLE
+========================================= */
+
+.story__item-title {
+  margin: 0 0 0.8rem;
+
+  font-family:
+    'Cinzel Decorative',
+    serif;
+
+  font-size:
+    clamp(
+      1.1rem,
+      2vw,
+      1.65rem
+    );
+
+  letter-spacing: 0.04em;
+
+  color: #d4cfc4;
+}
+
+
+/* =========================================
+   DESCRIPTION
+========================================= */
+
+.story__item-text {
+  margin: 0;
+
+  font-family:
+    'IM Fell English',
+    serif;
+
+  font-size:
+    clamp(
+      0.9rem,
+      1.1vw,
+      1.05rem
+    );
+
+  line-height: 1.7;
+
+  color: #7a7570;
+}
+
+
+/* =========================================
+   MARKER
+========================================= */
+
+.story__marker {
+  position: absolute;
+
+  top: 50%;
+
+  width: 20px;
+
+  height: 1px;
+
+  background:
+    rgba(196, 164, 80, 0.35);
+}
+
+
+/* Left */
+
+.story__item:nth-child(odd)
+.story__marker {
+  left:
+    calc(50% - 80px);
+
+  transform:
+    translateY(-50%);
+}
+
+
+/* Right */
+
+.story__item:nth-child(even)
+.story__marker {
+  right:
+    calc(50% - 80px);
+
+  transform:
+    translateY(-50%);
+}
+
+
+/* =========================================
+   MARKER DOT
+========================================= */
+
+.story__marker span {
+  position: absolute;
+
+  top: 50%;
+
+  width: 5px;
+
+  height: 5px;
+
+  border-radius: 50%;
+
+  background: #9b1a1a;
+
+  box-shadow:
+    0 0 12px
+    rgba(155, 26, 26, 0.7);
+
+  transform:
+    translateY(-50%);
+}
+
+
+.story__item:nth-child(odd)
+.story__marker span {
+  right: 0;
+}
+
+
+.story__item:nth-child(even)
+.story__marker span {
+  left: 0;
+}
+
+
+/* =========================================
+   FINAL STATEMENT
+========================================= */
+
+.story__statement {
+  position: relative;
+
+  z-index: 5;
+
+  margin:
+    12vh auto
+    0;
+
+  max-width: 700px;
+
+  text-align: center;
+}
+
+
+.story__statement-line {
+  display: block;
+
+  width: 100px;
+
+  height: 1px;
+
+  margin: 0 auto 2rem;
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      #c4a450,
+      transparent
+    );
+}
+
+
+.story__statement p {
+  margin: 0;
+
+  font-family:
+    'IM Fell English',
+    serif;
+
+  font-size:
+    clamp(
+      1.5rem,
+      3vw,
+      2.7rem
+    );
+
+  font-style: italic;
+
+  line-height: 1.4;
+
+  color: #d4cfc4;
+}
+
+
+.story__statement-credit {
+  display: block;
+
+  margin-top: 1.2rem;
+
+  font-family:
+    'Cinzel',
+    serif;
+
+  font-size: 0.5rem;
+
+  letter-spacing: 0.3em;
+
+  color: #7a7570;
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 700px) {
+
+  .story {
+    padding:
+      12vh
+      6vw
+      15vh;
+  }
+
+
+  .story__header {
+    margin-bottom: 8vh;
+  }
+
+
+  .story__eyebrow {
+    font-size: 0.5rem;
+
+    letter-spacing: 0.25em;
+
+    gap: 0.6rem;
+  }
+
+
+  .story__line {
+    width: 25px;
+  }
+
+
+  .story__title {
+    font-size:
+      clamp(
+        2.5rem,
+        15vw,
+        5rem
+      );
+  }
+
+
+  .story__intro {
+    font-size: 1rem;
+  }
+
+
+  .story__timeline-line {
+    left: 18px;
+  }
+
+
+  .story__item {
+    display: block;
+
+    min-height: auto;
+
+    padding-left: 48px;
+
+    margin-bottom: 4rem;
+  }
+
+
+  .story__number {
+    position: absolute;
+
+    left: 0;
+    top: 0;
+
+    width: 36px;
+    height: 36px;
+
+    margin: 0;
+  }
+
+
+  .story__number span {
+    font-size: 0.5rem;
+  }
+
+
+  .story__content,
+  .story__item:nth-child(odd)
+  .story__content,
+  .story__item:nth-child(even)
+  .story__content {
+
+    display: block;
+
+    max-width: none;
+
+    padding:
+      0
+      0
+      0.5rem;
+
+    text-align: left;
+  }
+
+
+  .story__marker {
+    display: none;
+  }
+
+
+  .story__item-title {
+    font-size: 1.15rem;
+  }
+
+
+  .story__item-text {
+    font-size: 0.95rem;
+  }
+
+
+  .story__statement {
+    margin-top: 8vh;
+  }
+
+}

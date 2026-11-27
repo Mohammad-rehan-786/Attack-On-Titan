@@ -1,0 +1,158 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@400;600;700&family=IM+Fell+English:ital@0;1&display=swap');
+
+/* =========================================
+   GLOBAL VARIABLES
+========================================= */
+
+:root {
+  --void: #06060a;
+  --ash: #0e0e13;
+  --stone: #1a1a22;
+  --smoke: #2e2e3a;
+
+  --dust: #7a7570;
+  --bone: #d4cfc4;
+  --white: #f0ece4;
+
+  --red: #9b1a1a;
+  --red-hover: #c0312a;
+
+  --gold: #c4a450;
+  --gold-light: #e0c87a;
+
+  --font-display: 'Cinzel Decorative', serif;
+  --font-heading: 'Cinzel', serif;
+  --font-body: 'IM Fell English', serif;
+
+  --nav-height: 80px;
+  --nav-height-mobile: 58px;
+}
+
+
+/* =========================================
+   RESET
+========================================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+
+/* =========================================
+   HTML / BODY
+========================================= */
+
+html {
+  background: var(--void);
+
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+
+  background: var(--void);
+
+  color: var(--white);
+
+  font-family: var(--font-body);
+
+  overflow-x: hidden;
+
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+
+/* =========================================
+   ROOT
+========================================= */
+
+#root {
+  min-height: 100vh;
+
+  width: 100%;
+}
+
+
+/* =========================================
+   LINKS
+========================================= */
+
+a {
+  color: inherit;
+}
+
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+
+/* =========================================
+   IMAGE
+========================================= */
+
+img {
+  max-width: 100%;
+
+  display: block;
+}
+
+
+/* =========================================
+   TEXT SELECTION
+========================================= */
+
+::selection {
+  background: var(--red);
+
+  color: var(--white);
+}
+
+
+/* =========================================
+   SCROLLBAR
+========================================= */
+
+::-webkit-scrollbar {
+  width: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--void);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #3a3030;
+
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--red);
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 768px) {
+  :root {
+    --nav-height: var(--nav-height-mobile);
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}
