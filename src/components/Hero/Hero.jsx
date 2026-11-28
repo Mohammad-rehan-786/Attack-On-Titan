@@ -1,3 +1,4 @@
+
 import React, { useEffect, useRef, useState } from 'react'
 import './Hero.css'
 
@@ -8,6 +9,7 @@ gsap.registerPlugin(ScrollTrigger)
 
 const Hero = () => {
   const [isLoaded, setIsLoaded] = useState(false)
+  const [videoFailed, setVideoFailed] = useState(false)
 
   const sectionRef = useRef(null)
   const videoRef = useRef(null)
@@ -23,6 +25,9 @@ const Hero = () => {
 
   const overlayRef = useRef(null)
 
+  // GitHub Pages compatible video path
+  const videoSrc = `${import.meta.env.BASE_URL}video/one.mp4`
+
   useEffect(() => {
     const section = sectionRef.current
     const video = videoRef.current
@@ -31,17 +36,16 @@ const Hero = () => {
 
     let videoTrigger = null
     let timeline = null
+    let initialized = false
 
     const setupHero = () => {
-      if (!video.duration || !isFinite(video.duration)) return
+      if (initialized) return
+
+      if (!video.duration || !Number.isFinite(video.duration)) return
+
+      initialized = true
 
       const duration = video.duration
-
-      /*
-       * =========================================
-       * HERO SCROLL LENGTH
-       * =========================================
-       */
 
       const scrollLen = Math.min(
         Math.max(
@@ -53,10 +57,6 @@ const Hero = () => {
 
       section.style.height = `${scrollLen + window.innerHeight}px`
 
-      /*
-       * Start video from beginning
-       */
-
       video.pause()
 
       try {
@@ -65,12 +65,7 @@ const Hero = () => {
         console.warn('Unable to reset video:', error)
       }
 
-      /*
-       * =========================================
-       * VIDEO SCROLL SCRUBBING
-       * =========================================
-       */
-
+      // VIDEO SCROLL SCRUBBING
       videoTrigger = ScrollTrigger.create({
         trigger: section,
         start: 'top top',
@@ -78,54 +73,46 @@ const Hero = () => {
         scrub: true,
 
         onUpdate: (self) => {
+          if (video.readyState < 2) return
+
           const time = Math.min(
             self.progress * duration,
             Math.max(duration - 0.01, 0)
           )
 
-          if (isFinite(time)) {
+          if (Number.isFinite(time)) {
             video.currentTime = time
           }
-        },
+        }
       })
 
-      /*
-       * =========================================
-       * CINEMATIC TEXT TIMELINE
-       * =========================================
-       */
-
+      // CINEMATIC TEXT TIMELINE
       timeline = gsap.timeline({
         scrollTrigger: {
           trigger: section,
           start: 'top top',
           end: `+=${scrollLen}`,
-          scrub: 0.4,
+          scrub: 0.4
         },
 
         defaults: {
-          ease: 'power3.out',
-        },
+          ease: 'power3.out'
+        }
       })
 
-      /*
-       * =========================================
-       * CHAPTER 1
-       * =========================================
-       */
-
+      // CHAPTER 1
       timeline.fromTo(
         ch1TitleRef.current,
         {
           opacity: 0,
           y: 60,
-          filter: 'blur(12px)',
+          filter: 'blur(12px)'
         },
         {
           opacity: 1,
           y: 0,
           filter: 'blur(0px)',
-          duration: 0.12,
+          duration: 0.12
         },
         0.03
       )
@@ -134,12 +121,12 @@ const Hero = () => {
         ch1SubRef.current,
         {
           opacity: 0,
-          y: 30,
+          y: 30
         },
         {
           opacity: 1,
           y: 0,
-          duration: 0.1,
+          duration: 0.1
         },
         0.10
       )
@@ -150,29 +137,24 @@ const Hero = () => {
           opacity: 0,
           y: -40,
           filter: 'blur(8px)',
-          duration: 0.08,
+          duration: 0.08
         },
         0.24
       )
 
-      /*
-       * =========================================
-       * CHAPTER 2
-       * =========================================
-       */
-
+      // CHAPTER 2
       timeline.fromTo(
         ch2TitleRef.current,
         {
           opacity: 0,
           letterSpacing: '0.5em',
-          filter: 'blur(18px)',
+          filter: 'blur(18px)'
         },
         {
           opacity: 1,
           letterSpacing: '0.2em',
           filter: 'blur(0px)',
-          duration: 0.14,
+          duration: 0.14
         },
         0.30
       )
@@ -181,12 +163,12 @@ const Hero = () => {
         ch2SubRef.current,
         {
           opacity: 0,
-          x: -40,
+          x: -40
         },
         {
           opacity: 1,
           x: 0,
-          duration: 0.1,
+          duration: 0.1
         },
         0.40
       )
@@ -196,47 +178,37 @@ const Hero = () => {
         {
           opacity: 0,
           y: -30,
-          duration: 0.08,
+          duration: 0.08
         },
         0.58
       )
 
-      /*
-       * =========================================
-       * DARK TRANSITION
-       * =========================================
-       */
-
+      // DARK TRANSITION
       timeline.fromTo(
         overlayRef.current,
         {
-          opacity: 0.55,
+          opacity: 0.55
         },
         {
           opacity: 0.10,
-          duration: 0.15,
+          duration: 0.15
         },
         0.62
       )
 
-      /*
-       * =========================================
-       * CHAPTER 3
-       * =========================================
-       */
-
+      // CHAPTER 3
       timeline.fromTo(
         ch3TitleRef.current,
         {
           opacity: 0,
           scale: 1.15,
-          filter: 'blur(14px)',
+          filter: 'blur(14px)'
         },
         {
           opacity: 1,
           scale: 1,
           filter: 'blur(0px)',
-          duration: 0.16,
+          duration: 0.16
         },
         0.68
       )
@@ -245,52 +217,53 @@ const Hero = () => {
         ch3SubRef.current,
         {
           opacity: 0,
-          y: 24,
+          y: 24
         },
         {
           opacity: 1,
           y: 0,
-          duration: 0.12,
+          duration: 0.12
         },
         0.80
       )
 
-      /*
-       * Refresh ScrollTrigger after setup
-       */
-
       ScrollTrigger.refresh()
     }
 
-    /*
-     * =========================================
-     * VIDEO LOADING
-     * =========================================
-     */
-
-    if (video.readyState >= 1) {
-      setupHero()
-    } else {
-      video.addEventListener(
-        'loadedmetadata',
-        setupHero,
-        { once: true }
+    // VIDEO ERROR HANDLING
+    const handleVideoError = () => {
+      console.error(
+        'Hero video failed to load:',
+        videoSrc,
+        video.error
       )
+
+      setVideoFailed(true)
+      setIsLoaded(true)
     }
 
-    /*
-     * =========================================
-     * CLEANUP
-     * =========================================
-     *
-     * Only Hero's own animations are removed.
-     */
+    const handleVideoLoaded = () => {
+      setIsLoaded(true)
+    }
 
+    video.addEventListener('loadedmetadata', setupHero)
+    video.addEventListener('loadeddata', handleVideoLoaded)
+    video.addEventListener('error', handleVideoError)
+
+    // Handle already loaded video
+    if (video.readyState >= 1) {
+      setupHero()
+    }
+
+    if (video.readyState >= 2) {
+      setIsLoaded(true)
+    }
+
+    // CLEANUP: Only Hero's own animations
     return () => {
-      video.removeEventListener(
-        'loadedmetadata',
-        setupHero
-      )
+      video.removeEventListener('loadedmetadata', setupHero)
+      video.removeEventListener('loadeddata', handleVideoLoaded)
+      video.removeEventListener('error', handleVideoError)
 
       if (videoTrigger) {
         videoTrigger.kill()
@@ -308,21 +281,13 @@ const Hero = () => {
       className="hero"
       ref={sectionRef}
     >
-
       <div className="hero__sticky">
 
-        {/* =====================================
-            LOADING SCREEN
-        ====================================== */}
-
+        {/* LOADING SCREEN */}
         <div
-          className={`hero__loader ${
-            isLoaded
-              ? 'hero__loader--hidden'
-              : ''
-          }`}
+          className={`hero__loader ${isLoaded ? 'hero__loader--hidden' : ''
+            }`}
         >
-
           <div className="hero__loader-content">
 
             <div className="hero__loader-symbol">
@@ -338,50 +303,42 @@ const Hero = () => {
             </div>
 
             <div className="hero__loader-text">
-              LOADING THE CHRONICLE
+              {videoFailed
+                ? 'VIDEO UNAVAILABLE'
+                : 'LOADING THE CHRONICLE'}
             </div>
 
           </div>
-
         </div>
 
-        {/* =====================================
-            BACKGROUND VIDEO
-        ====================================== */}
-
+        {/* BACKGROUND VIDEO */}
         <video
           ref={videoRef}
           className="hero__video"
-          src="/video/one.mp4"
+          src={videoSrc}
           muted
           playsInline
           preload="auto"
           onLoadedData={() => setIsLoaded(true)}
+          onError={() => {
+            setVideoFailed(true)
+            setIsLoaded(true)
+          }}
         />
 
-        {/* =====================================
-            CINEMATIC OVERLAY
-        ====================================== */}
-
+        {/* CINEMATIC OVERLAY */}
         <div
           className="hero__overlay"
           ref={overlayRef}
         />
 
-        {/* =====================================
-            FILM GRAIN
-        ====================================== */}
-
+        {/* FILM GRAIN */}
         <div className="hero__grain" />
 
-        {/* =====================================
-            CHAPTER 1
-        ====================================== */}
-
+        {/* CHAPTER 1 */}
         <div className="hero__chapter hero__ch1">
 
           <div className="hero__eyebrow">
-
             <span className="hero__rule" />
 
             <span className="hero__eyebrow-txt">
@@ -389,7 +346,6 @@ const Hero = () => {
             </span>
 
             <span className="hero__rule" />
-
           </div>
 
           <h1
@@ -414,10 +370,7 @@ const Hero = () => {
 
         </div>
 
-        {/* =====================================
-            CHAPTER 2
-        ====================================== */}
-
+        {/* CHAPTER 2 */}
         <div className="hero__chapter hero__ch2">
 
           <p
@@ -436,10 +389,7 @@ const Hero = () => {
 
         </div>
 
-        {/* =====================================
-            CHAPTER 3
-        ====================================== */}
-
+        {/* CHAPTER 3 */}
         <div className="hero__chapter hero__ch3">
 
           <h2
@@ -452,7 +402,6 @@ const Hero = () => {
             <span>
               ON TITAN
             </span>
-
           </h2>
 
           <p
@@ -464,18 +413,12 @@ const Hero = () => {
 
         </div>
 
-        {/* =====================================
-            SCROLL INDICATOR
-        ====================================== */}
-
+        {/* SCROLL INDICATOR */}
         <div className="hero__scroll-hint">
-
           <span />
-
         </div>
 
       </div>
-
     </section>
   )
 }
